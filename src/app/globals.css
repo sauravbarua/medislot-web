@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-bricolage);
+  --color-brand: #107aca;
+  --color-brand-hover: #0d68ad;
+  --color-navy: #0a2b4e;
+  --color-navy-hover: #12385f;
+  --color-accent: #ffc94d;
+  --color-tint: #e4f1fb;
+  --color-muted: #4b5f73;
+  --color-footer-link: #c3d3e3;
+  --color-line: #dce6f0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-navy bg-white font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-pad {
+    padding-right: calc(min(36vw, 560px) + 24px);
+    min-height: calc(min(36vw, 560px) * 0.82);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
