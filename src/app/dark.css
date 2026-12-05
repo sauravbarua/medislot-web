@@ -1,0 +1,93 @@
+html.dark {
+  color-scheme: dark;
+  --background: #08131f;
+  --foreground: #e8f0f7;
+  --card: #0d1b2b;
+  --card-foreground: #e8f0f7;
+  --popover: #0d1b2b;
+  --popover-foreground: #e8f0f7;
+  --primary: #5aaeec;
+  --primary-foreground: #08131f;
+  --secondary: #24405c;
+  --secondary-foreground: #e8f0f7;
+  --muted: #0d1b2b;
+  --muted-foreground: #a9bbcd;
+  --accent: #24405c;
+  --accent-foreground: #e8f0f7;
+  --destructive: #ff9b92;
+  --border: #24405c;
+  --input: #24405c;
+  --ring: #5aaeec;
+}
+
+html.dark body {
+  background: #08131f;
+  color: #e8f0f7;
+}
+
+/* Surfaces */
+html.dark .bg-white,
+html.dark .bg-tint {
+  background-color: #0d1b2b;
+}
+html.dark .bg-brand {
+  background-color: #0a2b4e;
+}
+html.dark .bg-red-50 {
+  background-color: #2b1416;
+}
+html.dark .bg-tint.animate-pulse,
+html.dark .bg-tint.text-brand {
+  background-color: #24405c;
+}
+html.dark .hover\:bg-tint:hover {
+  background-color: #24405c;
+}
+
+/* Text and borders */
+html.dark .text-navy {
+  color: #e8f0f7;
+}
+html.dark .text-ink-muted {
+  color: #a9bbcd;
+}
+html.dark .text-brand {
+  color: #5aaeec;
+}
+html.dark .border-line {
+  border-color: #24405c;
+}
+html.dark .border-brand,
+html.dark .hover\:border-brand:hover {
+  border-color: #5aaeec;
+}
+
+/* Selected slot and city filter */
+html.dark .border-brand[aria-pressed='true'],
+html.dark .border-brand[aria-current='page'] {
+  background-color: #5aaeec;
+  color: #08131f;
+}
+
+/* Floating assistant button */
+html.dark button.fixed.bg-navy {
+  background-color: #5aaeec;
+  color: #08131f;
+}
+
+/* Yellow surfaces keep dark text */
+html.dark .bg-sun,
+html.dark .bg-sun .text-navy {
+  color: #0a2b4e;
+}
+
+/* The search bar stays white, as in the design */
+html.dark [role='search'] {
+  color-scheme: light;
+}
+html.dark form[role='search'].bg-white {
+  background-color: #fff;
+}
+html.dark [role='search'] .text-navy {
+  color: #0a2b4e;
+}

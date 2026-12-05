@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { QueryProvider } from '@/components/shared/query-provider';
 import { env } from '@/lib/env';
 import './globals.css';
+import './dark.css';
+import { ThemeScript } from '@/components/shared/theme-script';
 import { cn } from '@/lib/utils';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
@@ -26,7 +28,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="fr"
       className={cn(bricolage.variable, figtree.variable, 'font-sans', geist.variable)}
+      suppressHydrationWarning
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body>
         <QueryProvider>{children}</QueryProvider>
       </body>

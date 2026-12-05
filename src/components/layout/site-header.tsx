@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ThemeSwitch } from '@/components/shared/theme-switch';
 import { Logo } from './logo';
 
 export function SiteHeader() {
@@ -24,6 +25,7 @@ export function SiteHeader() {
         >
           Créer un compte
         </Link>
+        <ThemeSwitch />
       </nav>
     </header>
   );
