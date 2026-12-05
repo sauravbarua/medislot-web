@@ -1,43 +1,44 @@
 import { Icon } from '@/components/shared/icon';
 import type { Specialty } from '../api/get-home-data';
+import { SpecialtyCombobox } from './specialty-combobox';
 
 const FIELD = 'flex min-h-14 flex-1 basis-52 items-center gap-3 px-4';
-const SELECT = 'text-navy w-full min-w-0 bg-transparent py-3';
 
 export function HeroSearchForm({
   specialties,
   cities,
+  specialty = '',
+  city = '',
 }: {
   specialties: Specialty[];
   cities: string[];
+  specialty?: string;
+  city?: string;
 }) {
   return (
     <form
+      key={`${specialty}|${city}`}
       action="/search"
       method="get"
       role="search"
       className="ring-navy flex w-full max-w-3xl flex-wrap rounded-[32px] bg-white p-2 ring-4"
     >
-      <label className={FIELD}>
+      <div className={FIELD}>
         <Icon name="search" size={20} className="text-navy" />
-        <span className="sr-only">Spécialité</span>
-        <select name="specialty" defaultValue="" className={SELECT}>
-          <option value="">Spécialité</option>
-          {specialties.map((specialty) => (
-            <option key={specialty.id} value={specialty.slug}>
-              {specialty.name}
-            </option>
-          ))}
-        </select>
-      </label>
+        <SpecialtyCombobox specialties={specialties} defaultSlug={specialty} />
+      </div>
       <label className={FIELD}>
         <Icon name="pin" size={20} className="text-navy" />
         <span className="sr-only">Où ?</span>
-        <select name="city" defaultValue="" className={SELECT}>
+        <select
+          name="city"
+          defaultValue={city}
+          className="text-navy w-full min-w-0 bg-transparent py-3"
+        >
           <option value="">Où ?</option>
-          {cities.map((city) => (
-            <option key={city} value={city}>
-              {city}
+          {cities.map((name) => (
+            <option key={name} value={name}>
+              {name}
             </option>
           ))}
         </select>

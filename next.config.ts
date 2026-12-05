@@ -8,6 +8,9 @@ if (!apiUrl) {
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'res.cloudinary.com' }],
+  },
   rewrites() {
     return Promise.resolve([
       { source: '/api/v1/:path*', destination: `${apiUrl}/api/v1/:path*` },
