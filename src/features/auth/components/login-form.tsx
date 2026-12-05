@@ -66,7 +66,7 @@ export function LoginForm() {
           error={errors.password?.message}
           {...form.register('password')}
         />
-        <Link href="/forgot-password" className="text-brand text-sm hover:underline">
+        <Link href="/forgot-password" className="text-brand text-sm">
           Mot de passe oublié ?
         </Link>
         <FormAlert message={login.error ? errorMessage(login.error) : undefined} />
@@ -81,7 +81,7 @@ export function LoginForm() {
       <GoogleButton />
       <p className="border-line text-ink-muted border-t pt-5 text-center">
         Pas encore de compte ?{' '}
-        <Link href="/sign-up" className="text-brand font-semibold hover:underline">
+        <Link href="/sign-up" className="text-brand font-semibold">
           Créer un compte
         </Link>
       </p>

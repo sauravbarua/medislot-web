@@ -37,7 +37,7 @@ export function SiteFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-footer-link flex min-h-9 items-center hover:underline"
+                      className="text-footer-link flex min-h-9 items-center"
                     >
                       {link.label}
                     </Link>

@@ -12,7 +12,7 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
         <Avatar {...doctor} />
         <div>
           <h3 className="font-display text-xl font-bold">
-            <Link href={href} className="hover:underline">
+            <Link href={href} className="">
               Dr {doctor.firstName} {doctor.lastName}
             </Link>
           </h3>

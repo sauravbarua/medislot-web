@@ -23,7 +23,7 @@ export const STATUS_LABEL: Record<string, string> = {
   CANCELLED: 'Annulé',
 };
 
-export const isUpcoming = (item: Timed, now: number) =>
+export const isUpcoming = (item: Pick<Timed, 'status' | 'endsAt'>, now: number) =>
   item.status === 'CONFIRMED' && Date.parse(item.endsAt) > now;
 
 export const canCancel = (item: Timed, now: number) =>

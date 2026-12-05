@@ -42,10 +42,10 @@ export function GoogleCallback() {
   return (
     <div className="flex flex-col gap-4">
       <FormAlert message={message} />
-      <Link href="/login" className="text-brand hover:underline">
+      <Link href="/login" className="text-brand">
         Retour à la connexion
       </Link>
-      <Link href="/sign-up" className="text-brand hover:underline">
+      <Link href="/sign-up" className="text-brand">
         Créer un compte
       </Link>
     </div>

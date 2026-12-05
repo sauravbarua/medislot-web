@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { connection } from 'next/server';
 import { PageBand } from '@/components/layout/page-band';
-import { Icon } from '@/components/shared/icon';
 import { getHomeData } from '@/features/search/api/get-home-data';
+import { SpecialtyIcon } from '@/features/search/components/specialty-icon';
 
 export const metadata: Metadata = { title: 'Toutes les spécialités' };
 
@@ -28,7 +28,7 @@ export default async function SpecialtiesPage() {
                 href={`/search?specialty=${item.slug}`}
                 className="border-line hover:border-brand flex h-full items-center gap-3 rounded-[14px] border p-5 font-semibold"
               >
-                <Icon name="plus" />
+                <SpecialtyIcon imageUrl={item.imageUrl} />
                 {item.name}
               </Link>
             </li>

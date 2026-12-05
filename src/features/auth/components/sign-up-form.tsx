@@ -110,7 +110,7 @@ export function SignUpForm() {
       </p>
       <p className="border-line text-ink-muted border-t pt-5 text-center">
         Vous avez déjà un compte ?{' '}
-        <Link href="/login" className="text-brand font-semibold hover:underline">
+        <Link href="/login" className="text-brand font-semibold">
           Se connecter
         </Link>
       </p>
