@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { BookingPanel } from '@/features/booking/components/booking-panel';
 import { addDays, groupByDay, todayInParis } from '../api/slot-days';
 import { useSlots } from '../hooks/use-slots';
 
@@ -72,12 +73,9 @@ export function SlotPicker({ doctorId }: { doctorId: string }) {
         </fieldset>
       ))}
 
-      <Button disabled className="mt-6 h-12 w-full">
-        Confirmer le rendez-vous
-      </Button>
-      <p className="text-ink-muted mt-2 text-center text-sm">
-        La réservation en ligne arrive bientôt.
-      </p>
+      {selected && (
+        <BookingPanel key={selected} doctorId={doctorId} startsAt={selected} />
+      )}
     </section>
   );
 }

@@ -1,5 +1,5 @@
-import { AreaPlaceholder } from '@/features/auth/components/area-placeholder';
+import { PatientHome } from '@/features/appointments/components/patient-home';
 
 export default function PatientPage() {
-  return <AreaPlaceholder role="PATIENT" title="Espace patient" />;
+  return <PatientHome />;
 }

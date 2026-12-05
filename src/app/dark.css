@@ -91,3 +91,8 @@ html.dark form[role='search'].bg-white {
 html.dark [role='search'] .text-navy {
   color: #0a2b4e;
 }
+
+html.dark .text-red-700,
+html.dark .text-red-800 {
+  color: #ff9b92;
+}

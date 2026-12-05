@@ -1,18 +1,10 @@
-import { ApiError } from '@/lib/api/api-error';
 import { browserApi } from '@/lib/api/browser-client';
 import type { paths } from '@/lib/api/schema';
+import { unwrap } from '@/lib/api/unwrap';
 
 export type Profile =
   paths['/api/v1/me']['get']['responses'][200]['content']['application/json'];
 export type Role = Profile['role'];
-
-async function unwrap<T>(
-  request: Promise<{ data?: T; error?: unknown; response: Response }>,
-): Promise<T> {
-  const { data, error, response } = await request;
-  if (!response.ok) throw ApiError.from(response.status, error);
-  return data as T;
-}
 
 export const authApi = {
   login: (body: { email: string; password: string }) =>
