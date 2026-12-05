@@ -66,7 +66,7 @@ export function HeroSection({
         />
         <div
           aria-hidden="true"
-          className="bg-accent absolute top-[4%] right-[4%] size-16 rounded-full"
+          className="bg-sun absolute top-[4%] right-[4%] size-16 rounded-full"
         />
         <Image
           src="/images/medecin-1.webp"

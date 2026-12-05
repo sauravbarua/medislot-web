@@ -13,7 +13,7 @@ export function ClinicSection({ clinics }: { clinics: Clinic[] }) {
     <section id="cabinets" className="mx-auto max-w-[1100px] px-6 pt-16">
       <h2 className="font-display mb-7 text-3xl font-bold">Nos cabinets</h2>
       {cities.length === 0 ? (
-        <p className="text-muted">Les cabinets sont momentanément indisponibles.</p>
+        <p className="text-ink-muted">Les cabinets sont momentanément indisponibles.</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cities.map(([city, count]) => (
@@ -24,7 +24,7 @@ export function ClinicSection({ clinics }: { clinics: Clinic[] }) {
               >
                 <Icon name="pin" size={28} />
                 <strong className="font-display text-xl">{city}</strong>
-                <span className="text-muted">
+                <span className="text-ink-muted">
                   {count} {count > 1 ? 'cabinets' : 'cabinet'}
                 </span>
               </Link>

@@ -7,7 +7,7 @@ export function PrivacySection() {
         <Icon name="lock" size={56} />
         <div className="flex-1 basis-80">
           <h2 className="font-display text-3xl font-bold">Votre santé. Vos données.</h2>
-          <p className="text-muted mt-3 leading-relaxed">
+          <p className="text-ink-muted mt-3 leading-relaxed">
             Vos coordonnées ne sont pas affichées sur les pages publiques. Votre médecin
             voit votre nom, votre téléphone et la note que vous ajoutez au rendez-vous.
           </p>

@@ -7,6 +7,7 @@ if (!apiUrl) {
 }
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   rewrites() {
     return Promise.resolve([
       { source: '/api/v1/:path*', destination: `${apiUrl}/api/v1/:path*` },

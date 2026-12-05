@@ -31,7 +31,7 @@ export function HowItWorksSection() {
             <h3 className="font-display text-lg font-bold">
               {index + 1}. {step.title}
             </h3>
-            <p className="text-muted max-w-xs leading-relaxed">{step.text}</p>
+            <p className="text-ink-muted max-w-xs leading-relaxed">{step.text}</p>
           </li>
         ))}
       </ol>

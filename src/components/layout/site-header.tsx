@@ -18,6 +18,12 @@ export function SiteHeader() {
         >
           Se connecter
         </Link>
+        <Link
+          href="/sign-up"
+          className="flex min-h-12 items-center rounded-[10px] border-[1.5px] border-white px-4 font-semibold hover:bg-white/15"
+        >
+          Créer un compte
+        </Link>
       </nav>
     </header>
   );

@@ -14,7 +14,9 @@ export function SpecialtySection({ specialties }: { specialties: Specialty[] }) 
         </Link>
       </div>
       {specialties.length === 0 ? (
-        <p className="text-muted">Les spécialités sont momentanément indisponibles.</p>
+        <p className="text-ink-muted">
+          Les spécialités sont momentanément indisponibles.
+        </p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {specialties.slice(0, 8).map((specialty) => (

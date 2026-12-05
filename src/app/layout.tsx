@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Figtree } from 'next/font/google';
+import { Bricolage_Grotesque, Figtree, Geist } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { QueryProvider } from '@/components/shared/query-provider';
 import { env } from '@/lib/env';
 import './globals.css';
+import { cn } from '@/lib/utils';
+
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -19,8 +23,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${bricolage.variable} ${figtree.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="fr"
+      className={cn(bricolage.variable, figtree.variable, 'font-sans', geist.variable)}
+    >
+      <body>
+        <QueryProvider>{children}</QueryProvider>
+      </body>
     </html>
   );
 }
