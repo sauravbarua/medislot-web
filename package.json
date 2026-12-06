@@ -15,6 +15,8 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "test:e2e": "playwright test",
+    "e2e:install": "playwright install chromium",
     "gen:api": "openapi-typescript http://localhost:4000/api/docs-json -o src/lib/api/schema.d.ts",
     "docker:build": "docker build --build-arg API_INTERNAL_URL=http://host.docker.internal:4000 --build-arg NEXT_PUBLIC_APP_URL=http://localhost:3000 -t medislot-web:local .",
     "prepare": "husky"
@@ -50,7 +52,10 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
+    "@playwright/test": "1.65.2",
     "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
@@ -58,6 +63,7 @@
     "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "10.1.9",
     "husky": "9.1.7",
+    "jsdom": "31.0.1",
     "lint-staged": "17.6.3",
     "openapi-typescript": "7.13.0",
     "postcss": "8.5.34",
