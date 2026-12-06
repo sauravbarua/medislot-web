@@ -101,6 +101,12 @@ e2e/            Playwright test
 - A doctor's specialty and clinic cannot be changed.
 - Server rendering calls the API from one IP address, which shares its rate limit. To be solved before deployment.
 
+## Docker image
+
+On `main`, the CI publishes the image to `ghcr.io/sauravbarua/medislot-web` (tags `sha-<commit>` and `latest`) once the tests pass.
+
+`API_INTERNAL_URL` and `NEXT_PUBLIC_APP_URL` are fixed when the image is built: the published image targets `http://api:4000` (Docker network) and `https://medislot.duckdns.org`. A different domain needs a rebuilt image. Deployment is described in the `medislot-deploy` repository.
+
 ## Troubleshooting
 
 - **Pages without data:** check that the API responds and the value of `API_INTERNAL_URL`.

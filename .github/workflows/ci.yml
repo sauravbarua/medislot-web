@@ -145,3 +145,29 @@ jobs:
       - name: API log
         if: failure()
         run: cat api/api.log
+
+  publish:
+    needs: [checks, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and push to GHCR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # GHCR names must be lowercase.
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/medislot-web"
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          # Both addresses are fixed when the image is built.
+          docker build \
+            --build-arg API_INTERNAL_URL=http://api:4000 \
+            --build-arg NEXT_PUBLIC_APP_URL=https://medislot.duckdns.org \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            -t "$image:sha-${GITHUB_SHA::7}" -t "$image:latest" .
+          docker run --rm "$image:latest" sh -c 'test ! -e .env'
+          docker push --all-tags "$image"
