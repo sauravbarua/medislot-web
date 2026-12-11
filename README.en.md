@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/sauravbarua/medislot-web/actions/workflows/ci.yml/badge.svg)](https://github.com/sauravbarua/medislot-web/actions/workflows/ci.yml)
 
-Medislot is a French-language doctor appointment platform. This repository holds the web app; the API is in [medislot-api](https://github.com/sauravbarua/medislot-api). Portfolio project: demo clinics and doctors are fictional. Nothing is deployed yet.
+Medislot is a French-language doctor appointment platform. This repository holds the web app; the API is in [medislot-api](https://github.com/sauravbarua/medislot-api). Portfolio project: demo clinics and doctors are fictional. Live demo: https://medislot.duckdns.org. Deployment is described in the [medislot-deploy](https://github.com/sauravbarua/medislot-deploy) repository.
 
 **Stack:** TypeScript, Next.js (App Router), React, Tailwind CSS, shadcn/ui, TanStack Query, React Hook Form, Zod, openapi-fetch, Recharts, Vitest, Testing Library, Playwright, Docker, GitHub Actions.
 
@@ -99,7 +99,6 @@ e2e/            Playwright test
 - No payments, video, SMS or rescheduling.
 - Changing the email address and deleting an account are not offered.
 - A doctor's specialty and clinic cannot be changed.
-- Server rendering calls the API from one IP address, which shares its rate limit. To be solved before deployment.
 
 ## Docker image
 

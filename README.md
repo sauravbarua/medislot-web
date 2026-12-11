@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/sauravbarua/medislot-web/actions/workflows/ci.yml/badge.svg)](https://github.com/sauravbarua/medislot-web/actions/workflows/ci.yml)
 
-Medislot est une plateforme de prise de rendez-vous médicaux en français. Ce dépôt contient l'application web ; l'API se trouve dans [medislot-api](https://github.com/sauravbarua/medislot-api). Projet de portfolio : les cabinets et médecins de démonstration sont fictifs. Rien n'est encore déployé.
+Medislot est une plateforme de prise de rendez-vous médicaux en français. Ce dépôt contient l'application web ; l'API se trouve dans [medislot-api](https://github.com/sauravbarua/medislot-api). Projet de portfolio : les cabinets et médecins de démonstration sont fictifs. Démo en ligne : https://medislot.duckdns.org. Le déploiement est décrit dans le dépôt [medislot-deploy](https://github.com/sauravbarua/medislot-deploy).
 
 **Technologies :** TypeScript, Next.js (App Router), React, Tailwind CSS, shadcn/ui, TanStack Query, React Hook Form, Zod, openapi-fetch, Recharts, Vitest, Testing Library, Playwright, Docker, GitHub Actions.
 
@@ -99,7 +99,6 @@ e2e/            test Playwright
 - Pas de paiement, de vidéo, de SMS ni de report de rendez-vous.
 - Le changement d'e-mail et la suppression de compte ne sont pas proposés.
 - La spécialité et la clinique d'un médecin ne sont pas modifiables.
-- Le rendu serveur appelle l'API depuis une seule adresse IP, qui partage sa limite de requêtes. À traiter avant le déploiement.
 
 ## Image Docker
 
