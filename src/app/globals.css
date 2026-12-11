@@ -76,7 +76,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .hero-pad {
     padding-right: calc(min(36vw, 560px) + 24px);
     min-height: calc(min(36vw, 560px) * 0.82);
