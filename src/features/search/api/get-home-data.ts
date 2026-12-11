@@ -1,4 +1,4 @@
-import { serverApi } from '@/lib/api/server-client';
+import { getServerApi } from '@/lib/api/server-client';
 import type { paths } from '@/lib/api/schema';
 
 export type Specialty =
@@ -17,10 +17,11 @@ async function orEmpty<T>(request: Promise<{ data?: T[] }>): Promise<T[]> {
 }
 
 export async function getHomeData() {
+  const api = await getServerApi();
   const [specialties, cities, clinics] = await Promise.all([
-    orEmpty<Specialty>(serverApi.GET('/api/v1/specialties')),
-    orEmpty<string>(serverApi.GET('/api/v1/cities')),
-    orEmpty<Clinic>(serverApi.GET('/api/v1/clinics')),
+    orEmpty<Specialty>(api.GET('/api/v1/specialties')),
+    orEmpty<string>(api.GET('/api/v1/cities')),
+    orEmpty<Clinic>(api.GET('/api/v1/clinics')),
   ]);
 
   return { specialties, cities, clinics };

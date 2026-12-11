@@ -1,4 +1,4 @@
-import { serverApi } from '@/lib/api/server-client';
+import { getServerApi } from '@/lib/api/server-client';
 import type { paths } from '@/lib/api/schema';
 
 export type DoctorPage =
@@ -12,7 +12,8 @@ export async function getDoctors(query: {
   city: string;
   page: number;
 }): Promise<DoctorPage> {
-  const { data } = await serverApi.GET('/api/v1/doctors', {
+  const api = await getServerApi();
+  const { data } = await api.GET('/api/v1/doctors', {
     params: {
       query: {
         page: query.page,
@@ -28,7 +29,8 @@ export async function getDoctors(query: {
 }
 
 export async function getDoctor(id: string): Promise<Doctor | null> {
-  const { data, response } = await serverApi.GET('/api/v1/doctors/{id}', {
+  const api = await getServerApi();
+  const { data, response } = await api.GET('/api/v1/doctors/{id}', {
     params: { path: { id } },
   });
   if (response.status === 404 || response.status === 400) return null;
